@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="葬送的芙莉莲灵魂适配测试 - 25道题，25位角色，找到与你灵魂频率最接近的人" />
+  <meta name="keywords" content="葬送的芙莉莲,芙莉莲,性格测试,动漫测试,灵魂适配" />
+  <meta name="theme-color" content="#1c2340" />
+  
+  <!-- Open Graph / 社交媒体分享 -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="葬送的芙莉莲 · 灵魂适配测试" />
+  <meta property="og:description" content="25道题，25位角色，找到与你灵魂频率最接近的人" />
+  <meta property="og:image" content="https://kimi-web-img.moonshot.cn/img/patchwiki.biligame.com/7e393b064cf1d37c25a72301e2eb9aa2ab7ce44f.png" />
+  <meta property="og:url" content="" id="og-url" />
+  
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="葬送的芙莉莲 · 灵魂适配测试" />
+  <meta name="twitter:description" content="25道题，25位角色，找到与你灵魂频率最接近的人" />
+  <meta name="twitter:image" content="https://kimi-web-img.moonshot.cn/img/patchwiki.biligame.com/7e393b064cf1d37c25a72301e2eb9aa2ab7ce44f.png" />
+  
+  <title>葬送的芙莉莲 · 灵魂适配测试</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌟</text></svg>" />
+  
+  <style>
+    :root {
+      --bg: #0f1320;
+      --card: #1c2340;
+      --accent: #8fb7ff;
+      --accent2: #f2d6a2;
+      --text: #e9ecf1;
+      --muted: #9aa3c7;
+      --magic: #a78bfa;
+      --success: #4ade80;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
+      background: linear-gradient(180deg, #0b0e1a 0%, #141a33 50%, #1a1f3a 100%);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    
+    /* 背景动画 */
+    .particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: var(--accent);
+      border-radius: 50%;
+      opacity: 0.3;
+      animation: float 15s infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.3; }
+      90% { opacity: 0.3; }
+      100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+    }
+    
+    /* 主容器 */
+    .app {
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px 16px 80px;
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    /* 头部 */
+    header {
+      text-align: center;
+      margin-bottom: 20px;
+      animation: slideDown 0.8s ease;
+    }
+    @keyframes slideDown {
+      from { transform: translateY(-20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    header h1 {
+      font-weight: 600;
+      letter-spacing: 3px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-size: 26px;
+      margin-bottom: 8px;
+      text-shadow: 0 0 30px rgba(143,183,255,0.3);
+    }
+    header p {
+      color: var(--muted);
+      margin-top: 8px;
+      font-size: 13px;
+      letter-spacing: 1px;
+    }
+    
+    /* 控制按钮 */
+    .controls {
+      position: fixed;
+      top: 15px;
+      right: 15px;
+      display: flex;
+      gap: 10px;
+      z-index: 100;
+    }
+    .control-btn {
+      background: rgba(28,35,64,0.9);
+      border: 1px solid rgba(143,183,255,0.3);
+      color: var(--accent);
+      padding: 8px 14px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 12px;
+      backdrop-filter: blur(10px);
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .control-btn:hover {
+      background: rgba(143,183,255,0.2);
+      transform: scale(1.05);
+    }
+    .control-btn.muted {
+      opacity: 0.5;
+      text-decoration: line-through;
+    }
+    
+    /* 卡片主体 */
+    .card {
+      background: rgba(28,35,64,0.9);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(143,183,255,0.1);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.08);
+      animation: slideUp 0.6s ease;
+      position: relative;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(143,183,255,0.03) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    
+    /* 问题页 */
+    .question {
+      font-size: 18px;
+      margin-bottom: 24px;
+      line-height: 1.6;
+      color: var(--text);
+      font-weight: 500;
+      position: relative;
+      padding-left: 16px;
+      border-left: 3px solid var(--accent);
+    }
+    .options {
+      display: grid;
+      gap: 12px;
+    }
+    .option {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px;
+      padding: 16px;
+      cursor: pointer;
+      transition: all .3s ease;
+      position: relative;
+      overflow: hidden;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+    .option:hover, .option:active {
+      border-color: var(--accent);
+      background: rgba(143,183,255,0.08);
+      transform: translateX(4px);
+    }
+    .option::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 100%;
+      width: 3px;
+      background: linear-gradient(180deg, var(--accent), var(--accent2));
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .option:hover::before, .option:active::before {
+      opacity: 1;
+    }
+    
+    .progress {
+      margin-top: 28px;
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 16px;
+      letter-spacing: 1px;
+    }
+    .progress-bar {
+      width: 100%;
+      height: 3px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 3px;
+      margin-top: 8px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      transition: width 0.5s ease;
+      box-shadow: 0 0 10px rgba(143,183,255,0.5);
+    }
+    
+    /* 结果页 */
+    .result {
+      text-align: center;
+      padding: 10px 0;
+      position: relative;
+    }
+    .character-showcase {
+      position: relative;
+      margin: 10px 0 24px;
+      padding: 20px;
+      background: radial-gradient(circle, rgba(143,183,255,0.1) 0%, transparent 70%);
+      border-radius: 20px;
+    }
+    .character-image {
+      width: 180px;
+      height: 180px;
+      object-fit: contain;
+      border-radius: 50%;
+      border: 3px solid rgba(143,183,255,0.3);
+      box-shadow: 0 0 40px rgba(143,183,255,0.3), 0 0 80px rgba(143,183,255,0.1);
+      animation: characterGlow 3s ease-in-out infinite;
+      background: rgba(0,0,0,0.3);
+      padding: 10px;
+    }
+    @keyframes characterGlow {
+      0%, 100% { box-shadow: 0 0 40px rgba(143,183,255,0.3), 0 0 80px rgba(143,183,255,0.1); }
+      50% { box-shadow: 0 0 60px rgba(143,183,255,0.5), 0 0 100px rgba(242,214,162,0.2); }
+    }
+    .character-name {
+      font-size: 32px;
+      font-weight: 600;
+      margin: 16px 0;
+      letter-spacing: 6px;
+      background: linear-gradient(135deg, var(--text), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .result p {
+      line-height: 1.9;
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: justify;
+      text-align-last: center;
+    }
+    .result-quote {
+      margin-top: 24px;
+      font-style: italic;
+      color: var(--accent2);
+      font-size: 18px;
+      letter-spacing: 2px;
+      position: relative;
+      display: inline-block;
+      padding: 0 20px;
+      line-height: 1.6;
+    }
+    .result-quote::before,
+    .result-quote::after {
+      content: '❝';
+      position: absolute;
+      font-size: 36px;
+      opacity: 0.2;
+      color: var(--accent);
+    }
+    .result-quote::before {
+      left: -10px;
+      top: -15px;
+    }
+    .result-quote::after {
+      content: '❞';
+      right: -10px;
+      bottom: -25px;
+    }
+    
+    /* 分享按钮组 */
+    .share-section {
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    .share-title {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 12px;
+      letter-spacing: 1px;
+    }
+    .share-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .share-btn {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--text);
+      padding: 10px 20px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+    .share-btn:hover {
+      background: rgba(143,183,255,0.15);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .share-btn.primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #1b1e2e;
+      border: none;
+      font-weight: 600;
+    }
+    .share-btn.primary:hover {
+      box-shadow: 0 4px 20px rgba(143,183,255,0.4);
+    }
+    
+    /* 结果卡片生成 */
+    .result-card-preview {
+      margin: 20px 0;
+      padding: 20px;
+      background: linear-gradient(135deg, rgba(143,183,255,0.1), rgba(242,214,162,0.05));
+      border-radius: 16px;
+      border: 1px solid rgba(143,183,255,0.2);
+      position: relative;
+      overflow: hidden;
+    }
+    .result-card-preview::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="rgba(143,183,255,0.1)" stroke-width="0.5"/></svg>');
+      opacity: 0.5;
+    }
+    .card-content {
+      position: relative;
+      z-index: 1;
+    }
+    .card-character {
+      font-size: 24px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      letter-spacing: 4px;
+    }
+    .card-quote {
+      font-style: italic;
+      color: var(--accent2);
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+    .card-footer {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    
+    /* 操作按钮 */
+    .action-buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 24px;
+      flex-wrap: wrap;
+    }
+    button {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border: none;
+      color: #1b1e2e;
+      padding: 14px 28px;
+      border-radius: 999px;
+      font-size: 15px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 20px rgba(143,183,255,0.4);
+      letter-spacing: 2px;
+      position: relative;
+      overflow: hidden;
+    }
+    button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(143,183,255,0.6);
+    }
+    button.secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,0.2);
+      box-shadow: none;
+    }
+    button.secondary:hover {
+      background: rgba(255,255,255,0.05);
+      border-color: var(--accent);
+    }
+    
+    /* 隐藏角色样式 */
+    .hidden-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, rgba(143,183,255,0.2), rgba(242,214,162,0.2));
+      color: var(--accent);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      margin-top: 12px;
+      border: 1px solid rgba(143,183,255,0.4);
+      letter-spacing: 1px;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 0.8; }
+      50% { opacity: 1; }
+    }
+    .hidden-character .character-image {
+      filter: grayscale(0.4) brightness(0.8);
+      animation: none;
+    }
+    .hidden-character .character-name {
+      color: var(--muted);
+      -webkit-text-fill-color: var(--muted);
+    }
+    
+    /* 引导页 */
+    .intro-text {
+      font-size: 16px;
+      line-height: 2;
+      color: var(--text);
+    }
+    .intro-text p {
+      margin: 14px 0;
+      opacity: 0.9;
+    }
+    
+    /* 提示消息 */
+    .toast {
+      position: fixed;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: rgba(28,35,64,0.95);
+      color: var(--text);
+      padding: 12px 24px;
+      border-radius: 25px;
+      font-size: 14px;
+      border: 1px solid rgba(143,183,255,0.3);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+      opacity: 0;
+      transition: all 0.3s ease;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    
+    /* 加载动画 */
+    .loading-magic {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(143,183,255,0.3);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    
+    /* 页脚 */
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+      font-size: 12px;
+      opacity: 0.6;
+      position: relative;
+      z-index: 1;
+    }
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    
+    /* 响应式 */
+    @media (max-width: 600px) {
+      header h1 { font-size: 22px; letter-spacing: 2px; }
+      .character-image { width: 140px; height: 140px; }
+      .character-name { font-size: 26px; letter-spacing: 4px; }
+      .question { font-size: 16px; }
+      .card { padding: 20px; }
+      .controls { top: 10px; right: 10px; }
+      .control-btn { padding: 6px 10px; font-size: 11px; }
+    }
+    
+    /* 打印样式 */
+    @media print {
+      .controls, .share-section, button, footer { display: none !important; }
+      .card { box-shadow: none; border: 1px solid #ccc; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 魔法粒子背景 -->
+  <div class="particles" id="particles"></div>
+  
+  <!-- 控制按钮 -->
+  <div class="controls">
+    <button class="control-btn" id="soundToggle" onclick="toggleSound()">🔊 音效</button>
+    <button class="control-btn" onclick="showHelp()">❓ 帮助</button>
+  </div>
+  
+  <!-- 提示消息 -->
+  <div class="toast" id="toast"></div>
+  
+  <div class="app">
+    <header>
+      <h1>葬送的芙莉莲 · 灵魂适配测试</h1>
+      <p>25道题 · 25位角色 · 找到与你灵魂频率最接近的人</p>
+    </header>
+
+    <div id="card" class="card"></div>
+    
+    <footer>
+      <p>本测试为粉丝创作，与官方无关 | 图片版权归原著作权人所有</p>
+      <p style="margin-top: 8px;">
+        <a href="#" onclick="location.reload()">重新测试</a> · 
+        <a href="#" onclick="shareApp()">分享本页</a>
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    // ==================== 音效系统 ====================
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    let audioCtx = null;
+    let soundEnabled = true;
+    let bgmGain = null;
+
+    // 角色图片映射
+    const characterImages = {
+      "芙莉莲": "https://kimi-web-img.moonshot.cn/img/patchwiki.biligame.com/7e393b064cf1d37c25a72301e2eb9aa2ab7ce44f.png",
+      "辛美尔": "https://kimi-web-img.moonshot.cn/img/storage.moegirl.org.cn/63379af81a7e11f64cf7e6e0124162e02f28c386.png",
+      "费伦": "https://kimi-web-img.moonshot.cn/img/storage.moegirl.org.cn/2b692e2a61c6f9c72010113132824a8d0354b5b7.png",
+      "休塔尔克": "https://kimi-web-img.moonshot.cn/img/c-ssl.dtstatic.com/968b16d7641ea96f12aafc28ae2bc3de5030fd38.jpg",
+      "赛丽艾": "https://kimi-web-img.moonshot.cn/img/bkimg.cdn.bcebos.com/f128ce8454993ca01c1ea183b4d9d508b11e0b36",
+      "尤贝尔": "https://kimi-web-img.moonshot.cn/img/one-uni-static.oneone.com.tw/a44bb414747f2da3407a093f6405ab5421eb5564.jpg",
+      "阿乌拉": "https://kimi-web-img.moonshot.cn/img/p3-sdbk2-media.byteimg.com/183cbe93a49180d3986730cffc78137d28129ae3.image",
+      "宝箱怪": "https://kimi-web-img.moonshot.cn/img/img1.gamersky.com/6030df9de7af18a52151f07efc671755705d70b4.jpg",
+      "default": "https://kimi-web-img.moonshot.cn/img/pic3.zhimg.com/dd1b377a09cdbb353845a2248031807241e2e949.jpg"
+    };
+
+    function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new AudioContext();
+        startBGM();
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const btn = document.getElementById('soundToggle');
+      if (soundEnabled) {
+        btn.classList.remove('muted');
+        btn.innerHTML = '🔊 音效';
+        if (bgmGain) bgmGain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+      } else {
+        btn.classList.add('muted');
+        btn.innerHTML = '🔇 音效';
+        if (bgmGain) bgmGain.gain.setValueAtTime(0, audioCtx.currentTime);
+      }
+    }
+
+    function startBGM() {
+      if (!audioCtx) return;
+      const freqs = [220, 277.18, 329.63];
+      bgmGain = audioCtx.createGain();
+      bgmGain.gain.setValueAtTime(soundEnabled ? 0.1 : 0, audioCtx.currentTime);
+      bgmGain.connect(audioCtx.destination);
+      
+      freqs.forEach((freq, i) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+        osc.connect(gain);
+        gain.connect(bgmGain);
+        osc.start();
+        setInterval(() => {
+          if (soundEnabled) {
+            gain.gain.exponentialRampToValueAtTime(0.05 + Math.random() * 0.1, audioCtx.currentTime + 2);
+          }
+        }, 2000 + i * 500);
+      });
+    }
+
+    function playClickSound() {
+      if (!soundEnabled || !audioCtx) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(800, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(1200, audioCtx.currentTime + 0.1);
+      gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.15);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.15);
+    }
+
+    function playResultSound() {
+      if (!soundEnabled || !audioCtx) return;
+      [523.25, 659.25, 783.99, 1046.50].forEach((freq, i) => {
+        setTimeout(() => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(0, audioCtx.currentTime);
+          gain.gain.linearRampToValueAtTime(0.2, audioCtx.currentTime + 0.1);
+          gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 1.5);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 1.5);
+        }, i * 150);
+      });
+    }
+
+    function playHiddenSound() {
+      if (!soundEnabled || !audioCtx) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(100, audioCtx.currentTime);
+      osc.frequency.linearRampToValueAtTime(50, audioCtx.currentTime + 1);
+      gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 1);
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(800, audioCtx.currentTime);
+      filter.frequency.linearRampToValueAtTime(200, audioCtx.currentTime + 1);
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 1);
+    }
+
+    // ==================== 工具函数 ====================
+    function createParticles() {
+      const container = document.getElementById('particles');
+      for (let i = 0; i < 25; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.animationDelay = Math.random() * 15 + 's';
+        particle.style.animationDuration = (10 + Math.random() * 10) + 's';
+        container.appendChild(particle);
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+
+    function showHelp() {
+      showToast('点击选项作答，25题后查看结果');
+    }
+
+    // ==================== 分享功能 ====================
+    function shareApp() {
+      const shareData = {
+        title: '葬送的芙莉莲 · 灵魂适配测试',
+        text: '25道题，25位角色，找到与你灵魂频率最接近的人',
+        url: window.location.href
+      };
+      
+      if (navigator.share) {
+        navigator.share(shareData).catch(() => {
+          copyLink();
+        });
+      } else {
+        copyLink();
+      }
+    }
+
+    function copyLink() {
+      navigator.clipboard.writeText(window.location.href).then(() => {
+        showToast('链接已复制到剪贴板');
+      }).catch(() => {
+        showToast('请手动复制地址栏链接');
+      });
+    }
+
+    function shareToWeibo() {
+      const url = encodeURIComponent(window.location.href);
+      const title = encodeURIComponent('我在「葬送的芙莉莲 · 灵魂适配测试」中发现了与自己灵魂共鸣的角色，快来试试吧！');
+      window.open(`https://service.weibo.com/share/share.php?url=${url}&title=${title}`, '_blank');
+    }
+
+    function shareToTwitter() {
+      const url = encodeURIComponent(window.location.href);
+      const text = encodeURIComponent('I found my soul resonance character in Frieren Soul Test! 🌟 #葬送的芙莉蓮 #Frieren');
+      window.open(`https://twitter.com/intent/tweet?url=${url}&text=${text}`, '_blank');
+    }
+
+    // 生成结果图片（使用Canvas）
+    function generateResultCard(character, quote, isHidden) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 800;
+      canvas.height = 1000;
+      const ctx = canvas.getContext('2d');
+      
+      // 背景渐变
+      const gradient = ctx.createLinearGradient(0, 0, 800, 1000);
+      gradient.addColorStop(0, '#0b0e1a');
+      gradient.addColorStop(0.5, '#141a33');
+      gradient.addColorStop(1, '#1a1f3a');
+      ctx.fillStyle = gradient;
+      ctx.fillRect(0, 0, 800, 1000);
+      
+      // 装饰圆环
+      ctx.strokeStyle = 'rgba(143,183,255,0.2)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(400, 300, 150, 0, Math.PI * 2);
+      ctx.stroke();
+      
+      // 标题
+      ctx.fillStyle = '#8fb7ff';
+      ctx.font = '30px "Noto Serif SC", serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('葬送的芙莉莲 · 灵魂适配测试', 400, 80);
+      
+      // 角色名
+      ctx.fillStyle = isHidden ? '#9aa3c7' : '#e9ecf1';
+      ctx.font = 'bold 60px "Noto Serif SC", serif';
+      ctx.fillText(character, 400, 550);
+      
+      // 台词
+      ctx.fillStyle = '#f2d6a2';
+      ctx.font = 'italic 32px "Noto Serif SC", serif';
+      ctx.fillText(`「${quote}」`, 400, 650);
+      
+      // 底部
+      ctx.fillStyle = '#9aa3c7';
+      ctx.font = '20px "Noto Serif SC", serif';
+      ctx.fillText('扫码或访问链接参与测试', 400, 900);
+      
+      return canvas.toDataURL('image/png');
+    }
+
+    async function downloadResult() {
+      const result = currentResult;
+      if (!result) return;
+      
+      const quote = SHARE_LINES[result];
+      const isHidden = result.includes("宝箱") || result.includes("史莱姆") || result.includes("树");
+      const dataUrl = generateResultCard(result, quote, isHidden);
+      
+      const link = document.createElement('a');
+      link.download = `frieren-soul-test-${Date.now()}.png`;
+      link.href = dataUrl;
+      link.click();
+      
+      showToast('结果卡片已保存');
+    }
+
+    // ==================== 测试逻辑 ====================
+    const characters = [
+      "芙莉莲","费伦","休塔尔克","辛美尔","艾泽","海塔",
+      "尤贝尔","兰托","莉妮耶","里希特","登肯","拉欧芬",
+      "弗兰梅","泽因","阿乌拉","修利亚","卡夫特",
+      "梅特戴","克拉夫特","哈伊特","尤莉亚","赛丽艾",
+      "布雷姆","维亚贝尔","艾尔芬",
+      "拟态宝箱","路过的史莱姆","一棵活了很久的树"
+    ];
+
+    const scores = Object.fromEntries(characters.map(c => [c, 0]));
+    let currentResult = null;
+
+    const questions = [
+      { q: "当你独自面对漫长的夜晚时，你通常会？", a: [
+        { t: "整理过去的记忆，让它们变得清晰", c: "芙莉莲" },
+        { t: "期待明天会发生什么有趣的事", c: "辛美尔" },
+        { t: "早早休息，为明天储备体力", c: "艾泽" }
+      ]},
+      { q: "在队伍中，你更倾向于扮演什么角色？", a: [
+        { t: "在背后默默观察，关键时刻给出精准判断", c: "费伦" },
+        { t: "冲在最前面，用行动鼓舞大家", c: "休塔尔克" },
+        { t: "照顾每个人的情绪，让团队保持和谐", c: "海塔" }
+      ]},
+      { q: "面对强大的敌人，你的第一反应是？", a: [
+        { t: "冷静分析对方的弱点", c: "尤贝尔" },
+        { t: "保持距离，寻找最佳时机", c: "兰托" },
+        { t: "服从命令，执行既定的战术", c: "莉妮耶" }
+      ]},
+      { q: "你如何看待规则和传统？", a: [
+        { t: "规则是现实的一部分，我擅长在其中找到自己的位置", c: "里希特" },
+        { t: "必要时会打破规则，如果那意味着更好的结果", c: "登肯" },
+        { t: "用结果证明一切，不需要过多解释", c: "拉欧芬" }
+      ]},
+      { q: "如果有人向你请教魔法（或技艺），你会？", a: [
+        { t: "倾囊相授，希望有人能超越自己", c: "弗兰梅" },
+        { t: "根据对方的资质决定教多少", c: "赛丽艾" },
+        { t: "用玩笑和随性掩饰真正的教导", c: "泽因" }
+      ]},
+      { q: "你追求力量的目的是？", a: [
+        { t: "控制周围的一切，确保自己的存在被认知", c: "阿乌拉" },
+        { t: "保护重要的人，即使需要牺牲自己", c: "修利亚" },
+        { t: "只是单纯地想变得更强", c: "卡夫特" }
+      ]},
+      { q: "完成一项艰巨任务后，你会？", a: [
+        { t: "默默离开，不需要任何人的认可", c: "梅特戴" },
+        { t: "继续前行，因为还有很长的路要走", c: "克拉夫特" },
+        { t: "感谢信仰给予的力量", c: "哈伊特" }
+      ]},
+      { q: "在关键时刻做抉择时，你更依赖？", a: [
+        { t: "内心最安静的那个声音", c: "尤莉亚" },
+        { t: "过往的经验和教训", c: "布雷姆" },
+        { t: "同伴之间的信任", c: "维亚贝尔" }
+      ]},
+      { q: "如果旅程必须结束，你希望？", a: [
+        { t: "安静退场，不留痕迹", c: "艾尔芬" },
+        { t: "被人记住，哪怕只是一段时间", c: "辛美尔" },
+        { t: "确保留下的人能继续走下去", c: "弗兰梅" }
+      ]},
+      { q: "面对无法理解你的他人，你会？", a: [
+        { t: "不需要被理解，继续走自己的路", c: "尤贝尔" },
+        { t: "保持距离，那是安全的边界", c: "兰托" },
+        { t: "用行动证明自己的价值", c: "拉欧芬" }
+      ]},
+      { q: "你如何看待时间的流逝？", a: [
+        { t: "习以为常，甚至有点冷静", c: "芙莉莲" },
+        { t: "珍惜当下的每一刻", c: "辛美尔" },
+        { t: "顺其自然", c: "艾泽" }
+      ]},
+      { q: "当计划突然被打乱时，你会？", a: [
+        { t: "迅速调整，准备应对方案", c: "费伦" },
+        { t: "虽然害怕，但仍会硬着头皮上", c: "休塔尔克" },
+        { t: "安慰大家，稳定军心", c: "海塔" }
+      ]},
+      { q: "你学习新技能的方式通常是？", a: [
+        { t: "深入研究，直到完全掌握原理", c: "弗兰梅" },
+        { t: "实战中学习，效率最高", c: "赛丽艾" },
+        { t: "边玩边学，保持轻松心态", c: "泽因" }
+      ]},
+      { q: "对于过去的错误，你的态度是？", a: [
+        { t: "承认并改变，那是成长的一部分", c: "布雷姆" },
+        { t: "承担后果，不后悔当初的选择", c: "修利亚" },
+        { t: "反复回想，试图理解当时的自己", c: "芙莉莲" }
+      ]},
+      { q: "你更在意的是？", a: [
+        { t: "过程的完整性", c: "艾泽" },
+        { t: "最终的结果", c: "拉欧芬" },
+        { t: "同行者的感受", c: "维亚贝尔" }
+      ]},
+      { q: "面对孤独，你会？", a: [
+        { t: "用玩笑和随性来共处", c: "泽因" },
+        { t: "享受独处的时光", c: "赛丽艾" },
+        { t: "寻找可以交付后背的伙伴", c: "维亚贝尔" }
+      ]},
+      { q: "你的决策风格更偏向？", a: [
+        { t: "谨慎，不轻易下注", c: "登肯" },
+        { t: "果断，抓住瞬间的机会", c: "尤贝尔" },
+        { t: "灵活，根据情况调整", c: "里希特" }
+      ]},
+      { q: "对于信仰或理念，你认为？", a: [
+        { t: "即使不完美，在脆弱的世界中仍有意义", c: "哈伊特" },
+        { t: "只是工具，用来达成目的", c: "阿乌拉" },
+        { t: "不需要依赖这些，靠自己就够了", c: "尤贝尔" }
+      ]},
+      { q: "当他人需要帮助时，你会？", a: [
+        { t: "提前准备好一切，不让对方承担风险", c: "费伦" },
+        { t: "陪伴在侧，给予情感支持", c: "海塔" },
+        { t: "直接解决对方面临的问题", c: "休塔尔克" }
+      ]},
+      { q: "你如何看待自己的弱点？", a: [
+        { t: "接受它，那是真实的一部分", c: "休塔尔克" },
+        { t: "隐藏它，不让敌人发现", c: "兰托" },
+        { t: "克服它，让自己变得更强", c: "卡夫特" }
+      ]},
+      { q: "你如何看待'职责'？", a: [
+        { t: "是必须完成的事", c: "梅特戴" },
+        { t: "是身份的一部分", c: "克拉夫特" },
+        { t: "只是外界强加的标签", c: "泽因" }
+      ]},
+      { q: "当旅途变得重复时，你会？", a: [
+        { t: "寻找新的意义", c: "布雷姆" },
+        { t: "继续前行", c: "卡夫特" },
+        { t: "停下来", c: "艾尔芬" }
+      ]},
+      { q: "你更容易相信？", a: [
+        { t: "逻辑", c: "费伦" },
+        { t: "经验", c: "艾泽" },
+        { t: "直觉", c: "尤莉亚" }
+      ]},
+      { q: "你怎么看待'信仰'？", a: [
+        { t: "精神支撑", c: "哈伊特" },
+        { t: "心理安慰", c: "海塔" },
+        { t: "人类的自我欺骗", c: "阿乌拉" }
+      ]},
+      { q: "当你意识到自己可能是错的？", a: [
+        { t: "修正自己", c: "布雷姆" },
+        { t: "找理由合理化", c: "阿乌拉" },
+        { t: "干脆否认", c: "赛丽艾" }
+      ]},
+      { q: "你更倾向于哪种关系？", a: [
+        { t: "并肩作战", c: "维亚贝尔" },
+        { t: "若即若离", c: "兰托" },
+        { t: "明确边界", c: "莉妮耶" }
+      ]},
+      { q: "如果有一天旅程真正结束，你希望？", a: [
+        { t: "被记住", c: "辛美尔" },
+        { t: "被理解", c: "芙莉莲" },
+        { t: "安静地消失", c: "艾尔芬" }
+      ]}
+    ];
+
+    let current = 0;
+    const choiceHistory = [];
+    const card = document.getElementById('card');
+
+    const RESULT_TEXTS = {
+      "芙莉莲": "你并不急着理解情感的重量。很多事情，都是在失去很久以后，你才意识到——原来它曾那么重要。",
+      "辛美尔": "你明知道一切都会结束，却仍然选择温柔地去做。不是为了结果，而是为了那个有人露出笑容的瞬间。",
+      "费伦": "你习惯提前准备好一切，不是因为胆小，而是你不愿让任何人承担不必要的风险。",
+      "休塔尔克": "恐惧从未离开你，但你依然会在关键时刻向前一步。那一步，比真正的强大更难。",
+      "海塔": "你很清楚安慰不能解决所有问题，但你仍愿意留下一个可以依靠的瞬间。",
+      "艾泽": "你并不执着于终点。如果旅途本身足够有趣，绕远路也无妨。",
+      "弗兰梅": "你不渴望被记住。只要有人沿着你走过的路继续前行，那就已经足够。",
+      "赛丽艾": "你早已习惯独自站在高处。强大对你而言，是无法卸下的责任。",
+      "尤贝尔": "误解与恐惧只是噪音。如果世界无法定义你，那就由你来撕开它。",
+      "兰托": "你始终保持距离，因为你比任何人都清楚，靠近意味着什么。",
+      "莉妮耶": "你在意的不是命令，而是命令背后的那个人是否值得。",
+      "里希特": "规则在你眼中只是现实的一部分，你擅长在其中找到自己的位置。",
+      "登肯": "你从不轻易下注，但你很清楚，有些事即使失败也必须尝试。",
+      "拉欧芬": "你不需要被看好。结果本身，就是最好的回应。",
+      "阿乌拉": "你渴望被注视。控制，是你确认自身存在的方式。",
+      "修利亚": "牺牲在你眼中并不浪漫，只是现实的一部分。你承担，并不后悔。",
+      "泽因": "玩笑与随性，是你与孤独共处的方式。",
+      "克拉夫特": "你已经走过太久。即便记忆模糊，你仍选择继续前行。",
+      "梅特戴": "只要那是你该做的事，你就一定会完成。哪怕无人知晓。",
+      "卡夫特": "重复并不会让你厌倦。你相信，只要继续走下去，变化迟早会发生。",
+      "尤莉亚": "在关键时刻，你会听从那个最安静的声音。",
+      "哈伊特": "你明白信仰并不完美，但它在脆弱的世界中仍有意义。",
+      "布雷姆": "你不害怕承认错误。改变，只是成长的一部分。",
+      "维亚贝尔": "你珍惜并肩作战的关系。在关键时刻，你愿意交付后背。",
+      "艾尔芬": "如果旅程结束，你希望安静退场。理解你的人，已经足够。",
+      "拟态宝箱": "你看起来像奖励，实际上是考验。有人因你受伤，有人因此成长。",
+      "路过的史莱姆": "你没有目的，只是存在。但正因如此，你反而改变了旅途的方向。",
+      "一棵活了很久的树": "你站在原地，看着世界来来去去。时间并未带走你，只是从你身边经过。"
+    };
+
+    const SHARE_LINES = {
+      "芙莉莲": "时间会替我记住一切。",
+      "辛美尔": "就算会消失，我也想温柔一次。",
+      "费伦": "我只是提前准备好了而已。",
+      "休塔尔克": "害怕，但还是向前。",
+      "海塔": "温柔本身就是力量。",
+      "艾泽": "绕点路也没关系。",
+      "弗兰梅": "留下方向就够了。",
+      "赛丽艾": "强大不是选择。",
+      "尤贝尔": "世界不需要理解我。",
+      "兰托": "距离让我安全。",
+      "莉妮耶": "忠诚从不廉价。",
+      "里希特": "规则只是现实。",
+      "登肯": "有些事必须尝试。",
+      "拉欧芬": "结果会说明一切。",
+      "阿乌拉": "注视让我存在。",
+      "修利亚": "我承担，我接受。",
+      "泽因": "孤独也能共处。",
+      "克拉夫特": "继续走下去。",
+      "梅特戴": "职责就是答案。",
+      "卡夫特": "变化在前方。",
+      "尤莉亚": "我听见内心。",
+      "哈伊特": "我选择相信。",
+      "布雷姆": "我可以改变。",
+      "维亚贝尔": "把背后交出去。",
+      "艾尔芬": "安静地退场。",
+      "拟态宝箱": "我以为是奖励。",
+      "路过的史莱姆": "我只是路过。",
+      "一棵活了很久的树": "时间从我身边经过。"
+    };
+
+    function getCharacterImage(name) {
+      if (name === "拟态宝箱") return characterImages["宝箱怪"];
+      return characterImages[name] || characterImages["default"];
+    }
+
+    function renderQuestion() {
+      const q = questions[current];
+      const progress = ((current + 1) / 25) * 100;
+      
+      card.innerHTML = `
+        <div class="question">${q.q}</div>
+        <div class="options">
+          ${q.a.map((o,i)=>`<div class="option" data-i="${i}">${o.t}</div>`).join('')}
+        </div>
+        <div class="progress">
+          <span>问题 ${current+1}/25</span>
+          <span>灵魂共鸣中<span class="loading-magic"></span></span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" style="width: ${progress}%"></div>
+        </div>
+      `;
+      
+      card.querySelectorAll('.option').forEach(opt => {
+        opt.onclick = () => {
+          playClickSound();
+          const choice = q.a[opt.dataset.i];
+          scores[choice.c]++;
+          choiceHistory.push(choice.c);
+          current++;
+          if (current < 25) {
+            renderQuestion();
+          } else {
+            renderResult();
+          }
+        };
+      });
+    }
+
+    function renderResult() {
+      localStorage.setItem('frieren_returned', '1');
+      
+      const sorted = Object.entries(scores).sort((a,b)=>b[1]-a[1]);
+      const top = sorted[0];
+      const second = sorted[1];
+      
+      let hiddenName = null;
+      if (top[1] >= 8 && top[1] >= second[1] * 2) {
+        hiddenName = "拟态宝箱";
+      } else {
+        const values = Object.values(scores).filter(s => s > 0);
+        if (values.length > 0) {
+          const max = Math.max(...values);
+          const min = Math.min(...values.filter(v => v > 0));
+          if (max - min <= 1 && values.length >= 15) {
+            hiddenName = "一棵活了很久的树";
+          }
+        }
+      }
+      
+      if (!hiddenName) {
+        const recent = choiceHistory.slice(-10);
+        const unique = new Set(recent);
+        if (unique.size >= 9) hiddenName = "路过的史莱姆";
+      }
+
+      if (hiddenName) {
+        playHiddenSound();
+        currentResult = hiddenName;
+        renderHidden(hiddenName);
+      } else {
+        playResultSound();
+        currentResult = top[0];
+        renderNormal(top[0]);
+      }
+      
+      // 更新URL参数（用于分享）
+      const url = new URL(window.location.href);
+      url.searchParams.set('result', currentResult);
+      window.history.replaceState({}, '', url);
+    }
+
+    function renderNormal(result) {
+      const imgUrl = getCharacterImage(result);
+      
+      card.innerHTML = `
+        <div class="result">
+          <div class="character-showcase">
+            <img src="${imgUrl}" alt="${result}" class="character-image" onerror="this.src='${characterImages["default"]}'">
+            <div class="character-name">${result}</div>
+          </div>
+          <p>${RESULT_TEXTS[result]}</p>
+          <div class="result-quote">${SHARE_LINES[result]}</div>
+          
+          <div class="share-section">
+            <div class="share-title">分享你的结果</div>
+            <div class="share-buttons">
+              <button class="share-btn primary" onclick="shareApp()">📤 分享</button>
+              <button class="share-btn" onclick="shareToWeibo()">📱 微博</button>
+              <button class="share-btn" onclick="shareToTwitter()">🐦 Twitter</button>
+              <button class="share-btn" onclick="downloadResult()">💾 保存卡片</button>
+            </div>
+          </div>
+          
+          <div class="action-buttons">
+            <button onclick="location.reload()">再测一次</button>
+            <button class="secondary" onclick="copyLink()">复制链接</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderHidden(name) {
+      const imgUrl = getCharacterImage(name);
+      const ACHIEVEMENTS = {
+        "拟态宝箱": "稀有度 ★★★★☆ · 你是第 17% 打开宝箱的人",
+        "路过的史莱姆": "稀有度 ★★★☆☆ · 你是第 31% 没有停留的人",
+        "一棵活了很久的树": "稀有度 ★★★★★ · 你是第 9% 没有选择的人"
+      };
+
+      card.innerHTML = `
+        <div class="result hidden-character">
+          <p style="opacity:.6; margin-bottom:8px; font-size:16px;">你没有遇见任何同行者</p>
+          <p style="opacity:.4; font-size:13px; margin-bottom:16px;">你遇见的是 ——</p>
+          <div class="character-showcase">
+            <img src="${imgUrl}" alt="${name}" class="character-image" onerror="this.src='${characterImages["default"]}'">
+            <div class="character-name">${name}</div>
+          </div>
+          <span class="hidden-badge">${ACHIEVEMENTS[name]}</span>
+          <p style="margin-top:20px; font-style: italic;">${RESULT_TEXTS[name]}</p>
+          <div class="result-quote">${SHARE_LINES[name]}</div>
+          
+          <div class="share-section">
+            <div class="share-title">分享这个罕见发现</div>
+            <div class="share-buttons">
+              <button class="share-btn primary" onclick="shareApp()">📤 分享</button>
+              <button class="share-btn" onclick="downloadResult()">💾 保存卡片</button>
+            </div>
+          </div>
+          
+          <div class="action-buttons">
+            <button onclick="location.reload()">再测一次</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderIntro() {
+      const isReturn = localStorage.getItem('frieren_returned');
+      const urlParams = new URLSearchParams(window.location.search);
+      const sharedResult = urlParams.get('result');
+      
+      // 如果有分享的结果参数，显示欢迎回来
+      if (sharedResult && characters.includes(sharedResult)) {
+        card.innerHTML = `
+          <div class="result">
+            <p style="opacity:.8; font-size:18px; margin-bottom:12px;">有人与你分享了测试结果</p>
+            <p style="opacity:.6; margin-bottom:24px;">你想看看自己的灵魂频率吗？</p>
+            <div class="intro-text">
+              <p>25个问题，没有对错。</p>
+              <p style="opacity:.6;">找到属于你的答案。</p>
+            </div>
+            <button onclick="startTest(false)" style="margin-top:24px;">开始我的测试</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (isReturn) {
+        card.innerHTML = `
+          <div class="result">
+            <p style="opacity:.8; font-size:20px; margin-bottom:8px; letter-spacing:2px;">你已经来过这里。</p>
+            <p style="opacity:.5; margin-bottom:28px;">世界并没有改变。</p>
+            <div class="intro-text">
+              <p>问题依旧是那 25 个。</p>
+              <p style="opacity:.6;">选择依旧没有对错。</p>
+              <p>但你可能变了。</p>
+            </div>
+            <button onclick="startTest(true)" style="margin-top:24px;">继续前行</button>
+          </div>
+        `;
+      } else {
+        card.innerHTML = `
+          <div class="result">
+            <p style="opacity:.8; font-size:20px; margin-bottom:8px; letter-spacing:2px;">这不是性格测试。</p>
+            <p style="opacity:.5; margin-bottom:28px;">也不会告诉你答案。</p>
+            <div class="intro-text">
+              <p>你将回答 25 个问题。</p>
+              <p style="opacity:.6;">没有对错，只是选择。</p>
+              <p>有些结果并不会出现。</p>
+              <p style="opacity:.6;">但世界会记住你走过的方式。</p>
+            </div>
+            <button onclick="startTest(false)" style="margin-top:24px;">开始旅程</button>
+          </div>
+        `;
+      }
+    }
+
+    function startTest(returned) {
+      playClickSound();
+      current = 0;
+      currentResult = null;
+      Object.keys(scores).forEach(key => scores[key] = 0);
+      choiceHistory.length = 0;
+      
+      // 清除URL参数
+      window.history.replaceState({}, '', window.location.pathname);
+      
+      if (returned) scores['回访者'] = 1;
+      renderQuestion();
+    }
+
+    // 初始化
+    createParticles();
+    document.body.addEventListener('click', () => initAudio(), { once: true });
+    
+    // 设置OG URL
+    document.getElementById('og-url').content = window.location.href;
+    
+    renderIntro();
+  </script>
+</body>
+</html>
